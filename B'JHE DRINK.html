@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>B'Jhe Drink Espresso Premium</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#050505;
+overflow-x:hidden;
+color:white;
+}
+
+/* SCROLL */
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#9c6b3f;
+border-radius:20px;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px 20px;
+position:relative;
+overflow:hidden;
+background:
+radial-gradient(circle at top,#3b2315 0%,#050505 70%);
+}
+
+/* BACKGROUND GLOW */
+
+.glow{
+position:absolute;
+width:1000px;
+height:1000px;
+background:
+radial-gradient(circle,
+rgba(255,255,255,.06),
+transparent 70%);
+filter:blur(70px);
+top:-300px;
+animation:float 10s linear infinite;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+}
+
+100%{
+transform:translateY(-100px);
+}
+
+}
+
+/* TITLE */
+
+.title{
+text-align:center;
+position:relative;
+z-index:10;
+margin-bottom:40px;
+}
+
+.title h1{
+font-size:90px;
+font-weight:700;
+letter-spacing:3px;
+text-shadow:0 0 30px rgba(255,255,255,.12);
+}
+
+.title p{
+margin-top:12px;
+font-size:22px;
+color:#ddb892;
+}
+
+/* MACHINE */
+
+.machine{
+position:relative;
+width:500px;
+height:600px;
+background:#2b2b2b;
+border-radius:40px;
+overflow:hidden;
+cursor:pointer;
+transition:.4s;
+box-shadow:
+0 0 70px rgba(0,0,0,.9),
+inset 0 0 15px rgba(255,255,255,.05);
+}
+
+.machine:hover{
+transform:scale(1.02);
+}
+
+/* TOP PANEL */
+
+.top-panel{
+position:absolute;
+width:350px;
+height:75px;
+background:#404040;
+left:75px;
+top:25px;
+border-radius:20px;
+}
+
+/* SCREEN */
+
+.screen{
+position:absolute;
+width:150px;
+height:20px;
+background:#ffd369;
+left:100px;
+top:27px;
+border-radius:20px;
+animation:blink 2s infinite;
+}
+
+@keyframes blink{
+
+0%,100%{
+opacity:1;
+}
+
+50%{
+opacity:.4;
+}
+
+}
+
+/* BUTTONS */
+
+.buttons{
+position:absolute;
+display:flex;
+gap:15px;
+top:130px;
+left:175px;
+}
+
+.dot{
+width:20px;
+height:20px;
+background:#888;
+border-radius:50%;
+}
+
+/* HANDLE */
+
+.handle{
+position:absolute;
+width:190px;
+height:25px;
+background:#111;
+left:155px;
+top:200px;
+border-radius:30px;
+}
+
+/* NOZZLE */
+
+.nozzle{
+position:absolute;
+width:15px;
+height:60px;
+background:#bdbdbd;
+left:243px;
+top:225px;
+border-radius:20px;
+}
+
+/* COFFEE FLOW */
+
+.coffee-flow{
+position:absolute;
+width:10px;
+height:0;
+background:#5b2e12;
+left:246px;
+top:280px;
+border-radius:20px;
+transition:1.5s;
+}
+
+/* ACTIVE FLOW */
+
+.machine.active .coffee-flow{
+height:190px;
+}
+
+/* CUP */
+
+.cup{
+position:absolute;
+width:220px;
+height:160px;
+background:black;
+left:50%;
+bottom:45px;
+transform:translateX(-50%);
+border-radius:0 0 35px 35px;
+overflow:hidden;
+box-shadow:
+0 0 25px rgba(255,255,255,.08);
+}
+
+/* CUP HANDLE */
+
+.cup::before{
+content:'';
+position:absolute;
+width:42px;
+height:70px;
+border:8px solid black;
+right:-35px;
+top:35px;
+border-radius:30px;
+}
+
+/* COFFEE */
+
+.coffee{
+position:absolute;
+width:100%;
+height:0;
+bottom:0;
+background:#6f3b1b;
+transition:2s;
+}
+
+/* ACTIVE COFFEE */
+
+.machine.active .coffee{
+height:72%;
+}
+
+/* BRAND */
+
+.brand{
+position:absolute;
+width:100%;
+top:40px;
+text-align:center;
+font-size:36px;
+font-family:'Caveat',cursive;
+color:white;
+letter-spacing:2px;
+}
+
+/* STEAM */
+
+.steam{
+position:absolute;
+width:12px;
+height:120px;
+background:rgba(255,255,255,.15);
+filter:blur(12px);
+border-radius:50%;
+opacity:0;
+}
+
+.machine.active .steam{
+animation:steam 4s infinite;
+opacity:1;
+}
+
+.steam1{
+left:180px;
+top:300px;
+}
+
+.steam2{
+left:240px;
+top:300px;
+animation-delay:1s;
+}
+
+.steam3{
+left:300px;
+top:300px;
+animation-delay:2s;
+}
+
+@keyframes steam{
+
+0%{
+transform:translateY(0) scale(1);
+opacity:0;
+}
+
+50%{
+opacity:.5;
+}
+
+100%{
+transform:translateY(-110px) scale(1.6);
+opacity:0;
+}
+
+}
+
+/* INFO */
+
+.info{
+margin-top:25px;
+font-size:19px;
+color:#ddb892;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+0%,100%{
+opacity:1;
+}
+
+50%{
+opacity:.4;
+}
+
+}
+
+/* ORDER BUTTON */
+
+.order-btn{
+margin-top:40px;
+padding:20px 80px;
+border:none;
+border-radius:50px;
+background:#c79b6d;
+color:white;
+font-size:24px;
+font-weight:bold;
+cursor:pointer;
+transition:.4s;
+box-shadow:
+0 0 25px rgba(199,155,109,.5);
+}
+
+.order-btn.active{
+background:#16a34a;
+}
+
+/* ABOUT */
+
+.about{
+padding:120px 20px;
+background:#101010;
+text-align:center;
+}
+
+.about h2{
+font-size:55px;
+margin-bottom:20px;
+color:#ddb892;
+}
+
+.about p{
+max-width:900px;
+margin:auto;
+line-height:2;
+font-size:18px;
+color:#ddd;
+}
+
+/* POPUP */
+
+.popup{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.96);
+display:none;
+justify-content:center;
+align-items:flex-start;
+overflow-y:auto;
+padding:40px 20px;
+z-index:999;
+animation:fade .5s;
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+}
+
+to{
+opacity:1;
+}
+
+}
+
+/* POPUP BOX */
+
+.popup-box{
+width:100%;
+max-width:820px;
+background:#171717;
+border-radius:35px;
+padding:40px;
+box-shadow:
+0 0 40px rgba(255,255,255,.08);
+}
+
+.popup-box h2{
+text-align:center;
+font-size:42px;
+margin-bottom:30px;
+color:#f3d5b5;
+}
+
+/* MENU */
+
+.item{
+display:flex;
+justify-content:space-between;
+padding:18px;
+margin:10px 0;
+border-bottom:
+1px solid rgba(255,255,255,.08);
+font-size:17px;
+}
+
+/* FORM */
+
+.form-group{
+margin-top:30px;
+}
+
+.form-group label{
+display:block;
+margin-top:15px;
+margin-bottom:8px;
+font-size:15px;
+color:#f3d5b5;
+}
+
+.form-group select,
+.form-group input,
+.form-group textarea{
+width:100%;
+padding:16px;
+border:none;
+border-radius:18px;
+background:#2b2b2b;
+color:white;
+font-size:16px;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+/* CHECKOUT */
+
+.checkout{
+width:100%;
+padding:18px;
+margin-top:25px;
+border:none;
+border-radius:20px;
+background:#e6ccb2;
+color:black;
+font-size:22px;
+font-weight:bold;
+cursor:pointer;
+transition:.4s;
+}
+
+.checkout.done{
+background:#16a34a;
+color:white;
+}
+
+/* EXIT */
+
+.exit-btn{
+width:100%;
+padding:15px;
+margin-top:15px;
+border:none;
+border-radius:18px;
+background:#b91c1c;
+color:white;
+font-size:17px;
+cursor:pointer;
+transition:.3s;
+}
+
+.exit-btn:hover{
+background:#dc2626;
+}
+
+/* NOTE */
+
+.note{
+margin-top:20px;
+text-align:center;
+font-size:15px;
+color:#f3d5b5;
+}
+
+/* FOOTER */
+
+footer{
+padding:35px;
+text-align:center;
+background:black;
+color:#aaa;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.title h1{
+font-size:55px;
+}
+
+.title p{
+font-size:18px;
+}
+
+.machine{
+transform:scale(.8);
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.popup-box{
+padding:25px;
+}
+
+.popup-box h2{
+font-size:30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="glow"></div>
+
+<div class="title">
+
+<h1>B'Jhe Drink</h1>
+
+<p>Premium Espresso Animation • Ultra HD 4K</p>
+
+</div>
+
+<!-- MACHINE -->
+
+<div class="machine" id="machine">
+
+<div class="top-panel">
+
+<div class="screen"></div>
+
+</div>
+
+<div class="buttons">
+
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+
+</div>
+
+<div class="handle"></div>
+
+<div class="nozzle"></div>
+
+<div class="coffee-flow"></div>
+
+<div class="steam steam1"></div>
+<div class="steam steam2"></div>
+<div class="steam steam3"></div>
+
+<div class="cup">
+
+<div class="coffee"></div>
+
+<div class="brand">
+B'Jhe Drink
+</div>
+
+</div>
+
+</div>
+
+<div class="info">
+Klik mesin espresso untuk membuat kopi ☕
+</div>
+
+<!-- PESAN -->
+
+<button class="order-btn" id="orderBtn">
+PESAN
+</button>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about">
+
+<h2>Espresso Cinematic Experience</h2>
+
+<p>
+Website B'Jhe Drink menghadirkan animasi espresso realistis dengan efek kopi mengalir langsung dari mesin espresso ke gelas ceramic hitam aesthetic lengkap dengan steam panas dan sistem pemesanan otomatis menuju WhatsApp.
+</p>
+
+</section>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+<div class="popup-box">
+
+<h2>MENU & ALAMAT PENGIRIMAN</h2>
+
+<div class="item">
+<span>Iced Americano</span>
+<span>18.000</span>
+</div>
+
+<div class="item">
+<span>V60</span>
+<span>18.000</span>
+</div>
+
+<div class="item">
+<span>Aren Coffee Latte</span>
+<span>17.000</span>
+</div>
+
+<div class="item">
+<span>Spanish Latte</span>
+<span>16.000</span>
+</div>
+
+<div class="item">
+<span>Butterscotch Coffee</span>
+<span>19.000</span>
+</div>
+
+<div class="item">
+<span>Matcha Creamy</span>
+<span>16.000</span>
+</div>
+
+<div class="form-group">
+
+<label>Pilih Menu</label>
+
+<select id="menu">
+
+<option value="">Pilih Menu Pesanan</option>
+
+<option>Iced Americano</option>
+<option>V60</option>
+<option>Aren Coffee Latte</option>
+<option>Spanish Latte</option>
+<option>Butterscotch Coffee</option>
+<option>Matcha Creamy</option>
+
+</select>
+
+<div class="grid">
+
+<div>
+
+<label>Jumlah Pesanan</label>
+
+<input
+type="number"
+id="jumlah"
+placeholder="Jumlah Pesanan">
+
+</div>
+
+<div>
+
+<label>Nomor HP</label>
+
+<input
+type="tel"
+id="hp"
+placeholder="08xxxxxxxxxx">
+
+</div>
+
+</div>
+
+<label>Nama Customer</label>
+
+<input
+type="text"
+id="nama"
+placeholder="Masukkan nama lengkap">
+
+<label>Kota / Kecamatan</label>
+
+<input
+type="text"
+id="kota"
+placeholder="Contoh: Kota Solok">
+
+<label>Alamat Lengkap</label>
+
+<textarea
+id="alamat"
+rows="5"
+placeholder="Masukkan alamat lengkap"></textarea>
+
+<label>Catatan Tambahan</label>
+
+<textarea
+id="catatan"
+rows="3"
+placeholder="Contoh: tambah es / tanpa gula"></textarea>
+
+<button class="checkout" id="checkoutBtn">
+CHEK-OUT
+</button>
+
+<button class="exit-btn" id="exitBtn">
+KELUAR
+</button>
+
+<div class="note">
+CATATAN: Gratis ongkir untuk Kota Solok dan sekitarnya saja.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+© 2026 B'Jhe Drink Premium Coffee
+
+</footer>
+
+<script>
+
+/* ESPRESSO MACHINE */
+
+const machine =
+document.getElementById('machine');
+
+machine.addEventListener('click',()=>{
+
+machine.classList.toggle('active');
+
+});
+
+/* POPUP */
+
+const orderBtn =
+document.getElementById('orderBtn');
+
+const popup =
+document.getElementById('popup');
+
+const exitBtn =
+document.getElementById('exitBtn');
+
+const checkoutBtn =
+document.getElementById('checkoutBtn');
+
+/* OPEN MENU */
+
+orderBtn.addEventListener('click',()=>{
+
+orderBtn.classList.add('active');
+
+setTimeout(()=>{
+
+popup.style.display='flex';
+
+},400);
+
+});
+
+/* EXIT */
+
+exitBtn.addEventListener('click',()=>{
+
+popup.style.display='none';
+
+orderBtn.classList.remove('active');
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+});
+
+/* CHECKOUT */
+
+checkoutBtn.addEventListener('click',()=>{
+
+const menu =
+document.getElementById('menu').value;
+
+const jumlah =
+document.getElementById('jumlah').value;
+
+const hp =
+document.getElementById('hp').value;
+
+const nama =
+document.getElementById('nama').value;
+
+const kota =
+document.getElementById('kota').value;
+
+const alamat =
+document.getElementById('alamat').value;
+
+const catatan =
+document.getElementById('catatan').value;
+
+if(
+menu === '' ||
+jumlah === '' ||
+hp === '' ||
+nama === '' ||
+kota === '' ||
+alamat === ''
+){
+
+alert(
+'Mohon lengkapi semua data pemesanan!'
+);
+
+return;
+
+}
+
+/* BUTTON GREEN */
+
+checkoutBtn.classList.add('done');
+
+/* MESSAGE */
+
+const pesan =
+`☕ B'Jhe Drink ☕
+
+Ada customer baru melakukan pemesanan!
+
+👤 Nama:
+${nama}
+
+📌 Menu:
+${menu}
+
+📦 Jumlah:
+${jumlah}
+
+📱 Nomor HP:
+${hp}
+
+🏙️ Kota/Kecamatan:
+${kota}
+
+🏠 Alamat:
+${alamat}
+
+📝 Catatan:
+${catatan}
+
+Mohon segera diproses ☕`;
+
+/* WHATSAPP */
+
+const nomorWA =
+'6281374386277';
+
+const url =
+`https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+
+setTimeout(()=>{
+
+window.open(url,'_blank');
+
+},1000);
+
+});
+
+</script>
+
+</body>
+</html>
